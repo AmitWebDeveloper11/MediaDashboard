@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Dashboard</title>
+      <link rel="icon" type="image/x-icon" href="image/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.9/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="black-theme">
+    <div id="root" class="min-h-screen"></div>
+
+    <script type="text/babel">
+        const initialData = {
+            platforms: [
+                {
+                    name: "Facebook",
+                    icon: "📘",
+                    color: "#1877F2",
+                    followers: 12876,
+                    engagementRate: 3.45,
+                    postsThisMonth: 28,
+                    impressions: 150000,
+                    reach: 95000,
+                    clicks: 3200,
+                    topPost: { content: "Exciting new features coming soon!", likes: 512, shares: 147, comments: 89 },
+                    recentPosts: [
+                        { content: "Weekly update on our progress", likes: 210, shares: 45, comments: 32, date: "2025-08-20" },
+                        { content: "User story: How we helped a client", likes: 340, shares: 78, comments: 56, date: "2025-08-18" },
+                        { content: "Tips for better social media presence", likes: 280, shares: 62, comments: 41, date: "2025-08-15" },
+                    ],
+                    monthlyGrowth: [8200, 8750, 9400, 10250, 11400, 12876],
+                    audienceDemographics: { male: 45, female: 55, age18_24: 30, age25_34: 40, age35_plus: 30 },
+                },
+                {
+                    name: "Instagram",
+                    icon: "📸",
+                    color: "#E4405F",
+                    followers: 10234,
+                    engagementRate: 5.12,
+                    postsThisMonth: 45,
+                    impressions: 220000,
+                    reach: 140000,
+                    clicks: 4600,
+                    topPost: { content: "Behind the scenes of our latest shoot 📸", likes: 789, shares: 112, comments: 156 },
+                    recentPosts: [
+                        { content: "Product showcase", likes: 450, shares: 80, comments: 95, date: "2025-08-19" },
+                        { content: "Customer testimonials", likes: 560, shares: 90, comments: 110, date: "2025-08-17" },
+                        { content: "Inspirational quotes", likes: 320, shares: 55, comments: 70, date: "2025-08-14" },
+                    ],
+                    monthlyGrowth: [6500, 7100, 7800, 8500, 9300, 10234],
+                    audienceDemographics: { male: 35, female: 65, age18_24: 50, age25_34: 30, age35_plus: 20 },
+                },
+                {
+                    name: "Twitter",
+                    icon: "🐦",
+                    color: "#1DA1F2",
+                    followers: 7890,
+                    engagementRate: 2.78,
+                    postsThisMonth: 62,
+                    impressions: 180000,
+                    reach: 110000,
+                    clicks: 2800,
+                    topPost: { content: "What do you think about AI advancements? #AI", likes: 345, shares: 210, comments: 78 },
+                    recentPosts: [
+                        { content: "Quick poll: Favorite tech gadget?", likes: 180, shares: 120, comments: 45, date: "2025-08-21" },
+                        { content: "News update: Latest in tech", likes: 250, shares: 150, comments: 60, date: "2025-08-18" },
+                        { content: "Thread on productivity hacks", likes: 300, shares: 180, comments: 85, date: "2025-08-16" },
+                    ],
+                    monthlyGrowth: [5200, 5700, 6200, 6800, 7300, 7890],
+                    audienceDemographics: { male: 55, female: 45, age18_24: 25, age25_34: 45, age35_plus: 30 },
+                },
+                {
+                    name: "LinkedIn",
+                    icon: "💼",
+                    color: "#0A66C2",
+                    followers: 4678,
+                    engagementRate: 1.95,
+                    postsThisMonth: 15,
+                    impressions: 80000,
+                    reach: 50000,
+                    clicks: 1500,
+                    topPost: { content: "Latest industry report on market trends", likes: 210, shares: 105, comments: 45 },
+                    recentPosts: [
+                        { content: "Professional development tips", likes: 120, shares: 60, comments: 25, date: "2025-08-20" },
+                        { content: "Case study: Successful project", likes: 150, shares: 75, comments: 30, date: "2025-08-17" },
+                        { content: "Networking event announcement", likes: 90, shares: 45, comments: 20, date: "2025-08-15" },
+                    ],
+                    monthlyGrowth: [3100, 3300, 3600, 3900, 4300, 4678],
+                    audienceDemographics: { male: 50, female: 50, age18_24: 10, age25_34: 40, age35_plus: 50 },
+                },
+                {
+                    name: "TikTok",
+                    icon: "🎵",
+                    color: "#000000",
+                    followers: 15000,
+                    engagementRate: 6.5,
+                    postsThisMonth: 90,
+                    impressions: 500000,
+                    reach: 300000,
+                    clicks: 8000,
+                    topPost: { content: "Viral dance challenge! 💃", likes: 1200, shares: 300, comments: 200 },
+                    recentPosts: [
+                        { content: "Quick recipe tutorial", likes: 800, shares: 200, comments: 150, date: "2025-08-21" },
+                        { content: "Funny skit", likes: 950, shares: 250, comments: 180, date: "2025-08-19" },
+                        { content: "Life hacks", likes: 700, shares: 180, comments: 130, date: "2025-08-16" },
+                    ],
+                    monthlyGrowth: [8000, 9000, 10000, 11000, 13000, 15000],
+                    audienceDemographics: { male: 40, female: 60, age18_24: 60, age25_34: 25, age35_plus: 15 },
+                },
+                {
+                    name: "YouTube",
+                    icon: "🎥",
+                    color: "#FF0000",
+                    followers: 20000,
+                    engagementRate: 4.2,
+                    postsThisMonth: 12,
+                    impressions: 1000000,
+                    reach: 600000,
+                    clicks: 15000,
+                    topPost: { content: "In-depth tutorial on web development", likes: 500, shares: 100, comments: 80 },
+                    recentPosts: [
+                        { content: "Product review", likes: 300, shares: 50, comments: 40, date: "2025-08-20" },
+                        { content: "Vlog: Day in the life", likes: 400, shares: 70, comments: 60, date: "2025-08-18" },
+                        { content: "Q&A session", likes: 350, shares: 60, comments: 50, date: "2025-08-15" },
+                    ],
+                    monthlyGrowth: [12000, 13000, 14000, 15000, 17000, 20000],
+                    audienceDemographics: { male: 60, female: 40, age18_24: 35, age25_34: 40, age35_plus: 25 },
+                },
+            ],
+        };
+
+        const SummaryCard = ({ platforms }) => {
+            const totalFollowers = platforms.reduce((sum, p) => sum + p.followers, 0);
+            const avgEngagement = (platforms.reduce((sum, p) => sum + p.engagementRate, 0) / platforms.length).toFixed(2);
+            const totalPosts = platforms.reduce((sum, p) => sum + p.postsThisMonth, 0);
+            const totalImpressions = platforms.reduce((sum, p) => sum + p.impressions, 0);
+            const totalReach = platforms.reduce((sum, p) => sum + p.reach, 0);
+            const totalClicks = platforms.reduce((sum, p) => sum + p.clicks, 0);
+
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg col-span-full animate__animated animate__fadeIn border border-card">
+                    <h3 className="text-lg sm:text-2xl font-bold text-primary">Overview</h3>
+                    <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-4">
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Total Followers</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{totalFollowers.toLocaleString()}</p>
+                        </div>
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Avg Engagement</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{avgEngagement}%</p>
+                        </div>
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Posts This Month</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{totalPosts}</p>
+                        </div>
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Total Impressions</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{totalImpressions.toLocaleString()}</p>
+                        </div>
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Total Reach</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{totalReach.toLocaleString()}</p>
+                        </div>
+                        <div className="text-center">
+                            <p className="text-secondary text-xs sm:text-sm">Total Clicks</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{totalClicks.toLocaleString()}</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const PlatformCard = ({ platform }) => {
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 animate__animated animate__fadeInUp border border-card" style={{ borderTop: `4px solid ${platform.color}` }}>
+                    <div className="flex items-center">
+                        <span className="text-xl sm:text-2xl mr-2">{platform.icon}</span>
+                        <h3 className="text-base sm:text-xl font-bold text-primary">{platform.name}</h3>
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-4">
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Followers</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.followers.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Engagement</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.engagementRate}%</p>
+                        </div>
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Posts</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.postsThisMonth}</p>
+                        </div>
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Impressions</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.impressions.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Reach</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.reach.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <p className="text-secondary text-xs sm:text-sm">Clicks</p>
+                            <p className="text-base sm:text-lg font-semibold text-primary">{platform.clicks.toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <div className="mt-4">
+                        <p className="text-secondary text-xs sm:text-sm">Top Post</p>
+                        <p className="text-xs sm:text-sm font-semibold text-primary">{platform.topPost.content}</p>
+                        <p className="text-secondary text-xs">Likes: {platform.topPost.likes} | Shares: {platform.topPost.shares} | Comments: {platform.topPost.comments}</p>
+                    </div>
+                </div>
+            );
+        };
+
+        const RecentPostsTable = ({ platform }) => {
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg animate__animated animate__fadeInUp border border-card">
+                    <h3 className="text-base sm:text-xl font-bold text-primary">{platform.name} Recent Posts</h3>
+                    <table className="mt-4 w-full text-left text-xs sm:text-sm">
+                        <thead>
+                            <tr className="border-b border-card">
+                                <th className="py-2 text-primary">Content</th>
+                                <th className="py-2 text-primary">Date</th>
+                                <th className="py-2 text-primary">Likes</th>
+                                <th className="py-2 text-primary">Shares</th>
+                                <th className="py-2 text-primary">Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {platform.recentPosts.map((post, index) => (
+                                <tr key={index} className="border-b border-card hover-bg">
+                                    <td className="py-2 text-secondary">{post.content}</td>
+                                    <td className="py-2 text-secondary">{post.date}</td>
+                                    <td className="py-2 text-secondary">{post.likes}</td>
+                                    <td className="py-2 text-secondary">{post.shares}</td>
+                                    <td className="py-2 text-secondary">{post.comments}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            );
+        };
+
+        const GrowthChart = ({ platform }) => {
+            const canvasId = `chart-growth-${platform.name.toLowerCase()}`;
+            React.useEffect(() => {
+                const ctx = document.getElementById(canvasId)?.getContext('2d');
+                if (!ctx) return;
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Followers',
+                            data: platform.monthlyGrowth,
+                            borderColor: platform.color,
+                            backgroundColor: `${platform.color}33`,
+                            fill: true,
+                            tension: 0.4,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { mode: 'index', intersect: false },
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: false, 
+                                title: { display: true, text: 'Followers', color: '#00ff88' }, 
+                                ticks: { color: '#00ff88', font: { size: 10 } }, 
+                                grid: { color: '#ff2e6333' } 
+                            },
+                            x: { 
+                                title: { display: true, text: 'Month', color: '#00ff88' }, 
+                                ticks: { color: '#00ff88', font: { size: 10 } }, 
+                                grid: { color: '#ff2e6333' } 
+                            },
+                        },
+                    },
+                });
+                return () => chart.destroy();
+            }, [platform]);
+
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg animate__animated animate__fadeInUp border border-card">
+                    <h3 className="text-base sm:text-xl font-bold text-primary">{platform.name} Follower Growth</h3>
+                    <canvas id={canvasId} className="mt-4 max-h-48 sm:max-h-64"></canvas>
+                </div>
+            );
+        };
+
+        const DemographicsChart = ({ platform }) => {
+            const canvasId = `chart-demo-${platform.name.toLowerCase()}`;
+            React.useEffect(() => {
+                const ctx = document.getElementById(canvasId)?.getContext('2d');
+                if (!ctx) return;
+                const chart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['18-24', '25-34', '35+'],
+                        datasets: [{
+                            data: [platform.audienceDemographics.age18_24, platform.audienceDemographics.age25_34, platform.audienceDemographics.age35_plus],
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#00ff88', font: { size: 10 } } },
+                            title: { display: true, text: 'Age Distribution', color: '#00ff88', font: { size: 12 } },
+                        },
+                    },
+                });
+                return () => chart.destroy();
+            }, [platform]);
+
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg animate__animated animate__fadeInUp border border-card">
+                    <h3 className="text-base sm:text-xl font-bold text-primary">{platform.name} Audience Demographics</h3>
+                    <canvas id={canvasId} className="mt-4 max-h-48 sm:max-h-64"></canvas>
+                </div>
+            );
+        };
+
+        const ComparisonChart = ({ platforms, metric }) => {
+            const canvasId = `comparison-chart-${metric}`;
+            React.useEffect(() => {
+                const ctx = document.getElementById(canvasId)?.getContext('2d');
+                if (!ctx) return;
+                const chart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: platforms.map(p => p.name),
+                        datasets: [{
+                            label: metric.charAt(0).toUpperCase() + metric.slice(1),
+                            data: platforms.map(p => p[metric]),
+                            backgroundColor: platforms.map(p => p.color),
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { mode: 'index', intersect: false },
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true, 
+                                title: { display: true, text: metric.charAt(0).toUpperCase() + metric.slice(1), color: '#00ff88', font: { size: 12 } }, 
+                                ticks: { color: '#00ff88', font: { size: 10 } }, 
+                                grid: { color: '#ff2e6333' } 
+                            },
+                            x: { 
+                                title: { display: true, text: 'Platform', color: '#00ff88', font: { size: 12 } }, 
+                                ticks: { color: '#00ff88', font: { size: 10 } }, 
+                                grid: { color: '#ff2e6333' } 
+                            },
+                        },
+                    },
+                });
+                return () => chart.destroy();
+            }, [platforms, metric]);
+
+            return (
+                <div className="bg-card p-4 sm:p-6 rounded-xl shadow-lg col-span-full animate__animated animate__fadeInUp border border-card">
+                    <h3 className="text-base sm:text-xl font-bold text-primary">{metric.charAt(0).toUpperCase() + metric.slice(1)} Comparison</h3>
+                    <canvas id={canvasId} className="mt-4 max-h-48 sm:max-h-64"></canvas>
+                </div>
+            );
+        };
+
+        const Footer = () => {
+            return (
+                <footer>
+                    <p className="text-primary">Designed by Amit Pandey</p>
+                </footer>
+            );
+        };
+
+        const Dashboard = () => {
+            const [data, setData] = React.useState(initialData);
+            const [isNeonTheme, setIsNeonTheme] = React.useState(false);
+            const [selectedPlatform, setSelectedPlatform] = React.useState('All');
+
+            const toggleTheme = () => {
+                setIsNeonTheme(prev => !prev);
+            };
+
+            const refreshData = () => {
+                const newData = { ...data };
+                newData.platforms = newData.platforms.map(platform => ({
+                    ...platform,
+                    followers: Math.floor(platform.followers * (1 + (Math.random() - 0.5) * 0.05)),
+                    engagementRate: parseFloat((platform.engagementRate * (1 + (Math.random() - 0.5) * 0.1)).toFixed(2)),
+                    impressions: Math.floor(platform.impressions * (1 + (Math.random() - 0.5) * 0.05)),
+                    reach: Math.floor(platform.reach * (1 + (Math.random() - 0.5) * 0.05)),
+                    clicks: Math.floor(platform.clicks * (1 + (Math.random() - 0.5) * 0.05)),
+                }));
+                setData(newData);
+            };
+
+            const exportData = () => {
+                const csvContent = [
+                    ['Platform', 'Followers', 'Engagement Rate', 'Posts This Month', 'Impressions', 'Reach', 'Clicks'],
+                    ...data.platforms.map(p => [
+                        p.name,
+                        p.followers,
+                        p.engagementRate,
+                        p.postsThisMonth,
+                        p.impressions,
+                        p.reach,
+                        p.clicks,
+                    ]),
+                ].map(row => row.join(',')).join('\n');
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'social_media_dashboard.csv';
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+
+            const filteredPlatforms = selectedPlatform === 'All' ? data.platforms : data.platforms.filter(p => p.name === selectedPlatform);
+
+            return (
+                <div className={`container mx-auto p-4 sm:p-6 lg:p-8 ${isNeonTheme ? 'neon-theme' : 'black-theme'}`}>
+                    <div className="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6">
+                        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-primary">Social Media Dashboard</h1>
+                        <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 mt-2 sm:mt-0">
+                            <select
+                                className="px-3 py-1 sm:px-4 sm:py-2 bg-card text-primary border border-card rounded-lg focus:ring-2 focus:ring-neon-green text-xs sm:text-sm"
+                                value={selectedPlatform}
+                                onChange={(e) => setSelectedPlatform(e.target.value)}
+                            >
+                                <option value="All">All Platforms</option>
+                                {data.platforms.map((platform, index) => (
+                                    <option key={index} value={platform.name}>{platform.name}</option>
+                                ))}
+                            </select>
+                            <label className="neon-toggle">
+                                <input type="checkbox" checked={isNeonTheme} onChange={toggleTheme} />
+                                <span className="slider"></span>
+                            </label>
+                            <button onClick={refreshData} className="px-3 py-1 sm:px-4 sm:py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition text-xs sm:text-sm">
+                                Refresh Data
+                            </button>
+                            <button onClick={exportData} className="px-3 py-1 sm:px-4 sm:py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition text-xs sm:text-sm">
+                                Export CSV
+                            </button>
+                        </div>
+                    </div>
+                    <SummaryCard platforms={filteredPlatforms} />
+                    <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+                        {filteredPlatforms.map((platform, index) => (
+                            <PlatformCard key={index} platform={platform} />
+                        ))}
+                    </div>
+                    <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+                        {filteredPlatforms.map((platform, index) => (
+                            <GrowthChart key={index} platform={platform} />
+                        ))}
+                    </div>
+                    <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+                        {filteredPlatforms.map((platform, index) => (
+                            <DemographicsChart key={index} platform={platform} />
+                        ))}
+                    </div>
+                    <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
+                        <ComparisonChart platforms={filteredPlatforms} metric="followers" />
+                        <ComparisonChart platforms={filteredPlatforms} metric="impressions" />
+                        <ComparisonChart platforms={filteredPlatforms} metric="reach" />
+                    </div>
+                    <div className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+                        {filteredPlatforms.map((platform, index) => (
+                            <RecentPostsTable key={index} platform={platform} />
+                        ))}
+                    </div>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Dashboard />);
+    </script>
+</body>
+</html>
